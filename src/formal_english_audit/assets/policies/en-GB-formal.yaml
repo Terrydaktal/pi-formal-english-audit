@@ -1,0 +1,49 @@
+id: en-GB-formal
+version: 2.1.0
+name: Formal standard written British English
+authority: references_with_explicit_user_overrides
+description: >-
+  A reference-based British English profile with separately identified local rules.
+  Selecting a book does not imply that its full text or all its rules are implemented.
+  Grammatical facts take precedence over optional stylistic preferences.
+  Do not flag valid singular they, split infinitives, stranded prepositions,
+  sentence-initial conjunctions or passive voice merely for existing.
+authorities:
+  grammar: CGEL_2002
+  usage: CGEU_2004
+  editorial: OGS_2002
+  register: LOCAL_REGISTER
+overrides:
+  serial_comma:
+    source: user_preference
+    setting: either
+    action: preserve
+    reason: The user does not require Oxford commas. Both presence and absence are permitted.
+    ambiguity: Require review and suggest rephrasing instead of imposing a serial comma.
+settings:
+  contractions: flag
+  fragments: flag
+  terminal_punctuation: flag
+  spelling: ize
+  serial_comma: either
+  quotation_marks: single_outer_double_inner
+  dates: day_month_year
+  numbers: spell_one_to_nine_except_measurements
+  protect_quotations: true
+  preserve_meaning: true
+precedence:
+  - Explicit user editorial overrides within their stated scope
+  - CGEL grammatical analysis, distinguishing standard variety from formal register
+  - Cambridge Guide to English Usage for disputed usage and valid variation
+  - The Oxford Guide to Style (2002) editorial conventions, subject to user overrides and available evidence
+  - Explicit local register settings
+  - Explicit local editorial settings
+notes:
+  - A contraction is a register finding under this policy, not a grammar error.
+  - Both organise and organize can be valid British spellings; this profile selects Oxford -ize where alternatives exist.
+  - Never require, add or remove an Oxford comma merely to satisfy a house preference.
+  - Do not label the absence of a serial comma as a grammatical error.
+  - Genuine ambiguity requires review and a meaning-preserving rephrasing; do not force a serial comma as its solution.
+  - Context-dependent fragments and ambiguity require review, not invented expansions.
+  - Protect quotations, URLs, code and identifiers; analyse surrounding prose.
+  - The supplied Oxford PDF is The Oxford Guide to Style (2002); record that exact title and edition. New Hart's Rules (2014) remains a separate supplementary preview.

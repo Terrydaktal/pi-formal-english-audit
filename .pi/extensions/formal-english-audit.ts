@@ -1,0 +1,1 @@
+../../src/formal_english_audit/assets/formal-english-audit.ts

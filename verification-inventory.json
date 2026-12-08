@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "owner": "formal-english-audit",
+  "profiles": [
+    "core wheel with explicit checker disablement",
+    "installed ERRANT extra plus local LanguageTool"
+  ],
+  "commands": {
+    "run": [
+      "input",
+      "--run-id",
+      "--format",
+      "--endpoint",
+      "--model",
+      "--policy",
+      "--mode",
+      "--batch-size",
+      "--concurrency",
+      "--retries",
+      "--max-input-chars",
+      "--max-tokens",
+      "--timeout",
+      "--extra-body",
+      "--no-languagetool",
+      "--languagetool-url",
+      "--no-errant",
+      "--response-format",
+      "--foreground",
+      "--model-message-limit",
+      "--model-time-budget"
+    ],
+    "status": [
+      "run_id"
+    ],
+    "summary": [
+      "run_id"
+    ],
+    "cancel": [
+      "run_id"
+    ],
+    "resume": [
+      "run_id",
+      "--retry-failed",
+      "--message-key",
+      "--endpoint",
+      "--model"
+    ],
+    "get_message": [
+      "run_id",
+      "message_key",
+      "--text-field",
+      "--text-offset",
+      "--text-limit"
+    ],
+    "get_errors": [
+      "run_id",
+      "--limit",
+      "--offset",
+      "--speaker",
+      "--category",
+      "--subtype",
+      "--rule-id",
+      "--compliance",
+      "--review-status",
+      "--conversation-id",
+      "--q",
+      "--status",
+      "--date-from",
+      "--date-to"
+    ],
+    "messages": [
+      "run_id",
+      "--limit",
+      "--offset",
+      "--speaker",
+      "--category",
+      "--subtype",
+      "--rule-id",
+      "--compliance",
+      "--review-status",
+      "--conversation-id",
+      "--q",
+      "--status",
+      "--date-from",
+      "--date-to"
+    ],
+    "serve": [
+      "run_id",
+      "--port",
+      "--background"
+    ],
+    "export": [
+      "run_id",
+      "--serve"
+    ],
+    "review": [
+      "run_id",
+      "finding_id",
+      "decision",
+      "--reason"
+    ],
+    "doctor": [
+      "--discover",
+      "--endpoint",
+      "--model",
+      "--policy",
+      "--mode",
+      "--batch-size",
+      "--concurrency",
+      "--retries",
+      "--max-input-chars",
+      "--max-tokens",
+      "--timeout",
+      "--extra-body",
+      "--no-languagetool",
+      "--languagetool-url",
+      "--no-errant",
+      "--response-format",
+      "--model-message-limit",
+      "--model-time-budget"
+    ],
+    "configure": [
+      "--endpoint",
+      "--model",
+      "--policy",
+      "--mode",
+      "--batch-size",
+      "--concurrency",
+      "--retries",
+      "--max-input-chars",
+      "--max-tokens",
+      "--timeout",
+      "--extra-body",
+      "--no-languagetool",
+      "--languagetool-url",
+      "--no-errant",
+      "--response-format",
+      "--model-message-limit",
+      "--model-time-budget"
+    ],
+    "install": [
+      "--pi-agent-dir"
+    ],
+    "setup-languagetool": [
+      "--archive"
+    ],
+    "_worker": [
+      "run_id"
+    ],
+    "_serve": [
+      "run_id"
+    ],
+    "policy": [
+      "--policy",
+      "--run-id",
+      "--rule-id",
+      "--full"
+    ],
+    "references": [
+      "--source-id",
+      "--query",
+      "--limit"
+    ],
+    "reference-add": [
+      "input",
+      "--source-id",
+      "--extent",
+      "--url",
+      "--text-provenance"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "INPUT-1",
+      "contract": "Stream supported exports; preserve all records and duplicate source IDs; reject malformed input visibly.",
+      "tests": [
+        "tests/test_ingest.py",
+        "tests/test_report.py::test_100000_messages_are_preserved_and_paginated"
+      ]
+    },
+    {
+      "id": "EDIT-1",
+      "contract": "Code-point offsets, exact immutable spans, safe recorded end normalisation, no guessed starts, insertions and Unicode.",
+      "tests": [
+        "tests/test_annotations.py",
+        "tests/test_regressions.py"
+      ]
+    },
+    {
+      "id": "EDIT-2",
+      "contract": "Merge provenance; withhold protected, uncertain and contradictory edits.",
+      "tests": [
+        "tests/test_annotations.py",
+        "tests/test_pipeline.py::test_protected_and_conflicting_edits_never_applied"
+      ]
+    },
+    {
+      "id": "POLICY-1",
+      "contract": "Separate grammar/register/style; reject unknown or disabled rules; freeze versioned assets per run.",
+      "tests": [
+        "tests/test_annotations.py",
+        "tests/test_pipeline.py::test_full_pipeline_all_classes_and_reports"
+      ]
+    },
+    {
+      "id": "MODEL-1",
+      "contract": "Validate response schemas, IDs and spans; record failures without private text; retry within configured limits.",
+      "tests": [
+        "tests/test_pipeline.py::test_invalid_structured_output_recorded_and_retried",
+        "tests/test_contracts.py"
+      ]
+    },
+    {
+      "id": "WORKER-1",
+      "contract": "Queued→running→completed/completed_with_failures; cancellation/interruption resumable without repeating completed passes.",
+      "tests": [
+        "tests/test_pipeline.py"
+      ]
+    },
+    {
+      "id": "REPORT-1",
+      "contract": "Correct exports, bounded database pagination, Unicode highlights, filters, token-protected read-only local HTTP.",
+      "tests": [
+        "tests/test_report.py",
+        "tests/test_pipeline.py::test_full_pipeline_all_classes_and_reports"
+      ]
+    },
+    {
+      "id": "REVIEW-1",
+      "contract": "Persist decisions, reconstruct corrections, preserve originals and rejected evidence.",
+      "tests": [
+        "tests/test_contracts.py"
+      ]
+    },
+    {
+      "id": "CLI-1",
+      "contract": "Configuration precedence, command registry, invalid parameters, local endpoints and install symlink safety.",
+      "tests": [
+        "tests/test_contracts.py",
+        "scripts/smoke_release.py"
+      ]
+    },
+    {
+      "id": "PI-1",
+      "contract": "Actual Pi loader registers the tool and can execute a summary using the installed CLI.",
+      "tests": [
+        "scripts/verify_pi.mjs"
+      ]
+    },
+    {
+      "id": "RELEASE-1",
+      "contract": "Installed wheel runs all passes and serves correct exports outside the source directory.",
+      "tests": [
+        "scripts/smoke_release.py"
+      ]
+    },
+    {
+      "id": "POLICY-2",
+      "contract": "Explicit optional Oxford comma override suppresses additions and removals, including generic relabelling, while retaining other punctuation and grammar findings.",
+      "tests": [
+        "tests/test_reference_policy.py"
+      ]
+    },
+    {
+      "id": "REFERENCE-1",
+      "contract": "Distinct selected authorities and verified supporting guidance; versioned source catalogue, honest preview/full coverage, immutable source snapshot retrieval and traceable citations. OCR-derived sources retain their recognition provenance through retrieval and citations; older libraries migrate without losing documents. Ligature expansion applies only to search, with original source text, notation, hashes and offsets preserved; exact book titles and editions remain distinct.",
+      "tests": [
+        "tests/test_reference_policy.py",
+        "tests/test_source_library.py"
+      ]
+    },
+    {
+      "id": "SCREENING-1",
+      "contract": "Screen every record locally; retain unverified checker candidates, exact anchored model edits and separate coverage; bound selected model reviews by message count and wall time; defer unfinished model work explicitly and preserve candidates.",
+      "tests": [
+        "tests/test_fast_modes.py"
+      ]
+    }
+  ],
+  "manual_checks": [
+    "doctor with real local LanguageTool/ERRANT/Qwen",
+    "three-message synthetic exhaustive audit using the existing Qwen service",
+    "1000-message real LanguageTool screening throughput pilot",
+    "three-message screened-mode audit using the existing Qwen service"
+  ],
+  "limits": [
+    "No claim of linguistic completeness or validated precision/recall",
+    "100,000-message test covers storage and pagination, not full model throughput",
+    "Only Linux CLI/browser and installed Pi 0.84.2 exercised"
+  ]
+}

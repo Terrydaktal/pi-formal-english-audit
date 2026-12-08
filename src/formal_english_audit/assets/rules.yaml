@@ -1,0 +1,120 @@
+version: 2.0.0
+description: >-
+  Local hierarchical annotation rulebook. Categories are inspired by ERRANT;
+  the rules and IDs are our own. This finite taxonomy organises findings and
+  makes no claim to enumerate every English construction or detect every error.
+sources:
+  errant: https://github.com/chrisjbryant/errant
+  grammar_reference: https://dictionary.cambridge.org/grammar/british-grammar/
+  editorial_reference: https://www.ox.ac.uk/about/the-university/brand/style-guide
+defaults:
+  authority: local_policy
+categories:
+  - orthography
+  - punctuation
+  - morphology
+  - agreement
+  - noun_phrases
+  - verb_phrases
+  - clause_syntax
+  - pronouns_reference
+  - modification
+  - lexical_usage
+  - discourse
+  - register
+  - editorial
+rules:
+  ORTH.SPELLING: {category: orthography, subtype: spelling, compliance: standard_english_error, definition: Correct misspellings while preserving names and technical terms., errant: SPELL}
+  ORTH.CAPITAL: {category: orthography, subtype: capitalisation, compliance: standard_english_error, definition: Use required capitals for sentence starts and proper names., errant: ORTH}
+  ORTH.SPACE: {category: orthography, subtype: spacing, compliance: standard_english_error, definition: Correct unintended word joining or separation., errant: ORTH}
+  ORTH.COMPOUND: {category: orthography, subtype: compound, compliance: standard_english_error, definition: Use established compound forms.}
+  ORTH.HYPHEN: {category: orthography, subtype: hyphenation, compliance: standard_english_error, definition: Correct hyphenation where necessary for construction or meaning.}
+  ORTH.OTHER: {category: orthography, subtype: other, compliance: standard_english_error, definition: Other justified orthographic issue; requires review.}
+  PUNCT.COMMA: {category: punctuation, subtype: comma, compliance: standard_english_error, definition: Correct missing or misplaced syntactically required commas., errant: PUNCT}
+  PUNCT.SPLICE: {category: punctuation, subtype: comma_splice, compliance: standard_english_error, definition: Separate independent clauses appropriately.}
+  PUNCT.APOSTROPHE: {category: punctuation, subtype: apostrophe, compliance: standard_english_error, definition: Correct apostrophes in contractions and possessives.}
+  PUNCT.SEMICOLON: {category: punctuation, subtype: semicolon, compliance: standard_english_error, definition: Use semicolons with appropriate clause or list structure.}
+  PUNCT.COLON: {category: punctuation, subtype: colon, compliance: standard_english_error, definition: Correct inappropriate colon placement.}
+  PUNCT.BOUNDARY: {category: punctuation, subtype: sentence_boundary, compliance: standard_english_error, definition: Correct fused sentence boundaries.}
+  PUNCT.PAIRED: {category: punctuation, subtype: paired_marks, compliance: standard_english_error, definition: Balance parentheses and quotation delimiters in prose.}
+  PUNCT.QUESTION: {category: punctuation, subtype: question_mark, compliance: standard_english_error, definition: Mark direct questions appropriately.}
+  PUNCT.OTHER: {category: punctuation, subtype: other, compliance: standard_english_error, definition: Other justified punctuation issue; requires review.}
+  MORPH.NOUN: {category: morphology, subtype: noun_number, compliance: standard_english_error, definition: Form singulars and plurals correctly., errant: NOUN:NUM}
+  MORPH.VERB: {category: morphology, subtype: verb_inflection, compliance: standard_english_error, definition: Use correct verb inflections., errant: VERB:FORM}
+  MORPH.DERIVATION: {category: morphology, subtype: derivation, compliance: standard_english_error, definition: Use an appropriate derived word form.}
+  MORPH.COMPARATIVE: {category: morphology, subtype: comparison, compliance: standard_english_error, definition: Form comparatives and superlatives correctly., errant: ADJ:FORM}
+  MORPH.OTHER: {category: morphology, subtype: other, compliance: standard_english_error, definition: Other justified morphological issue; requires review.}
+  AGR.SUBJECT_VERB: {category: agreement, subtype: subject_verb, compliance: standard_english_error, definition: Agree finite verbs with their subjects while allowing British collective noun variation., errant: VERB:SVA}
+  AGR.PRONOUN: {category: agreement, subtype: pronoun_antecedent, compliance: standard_english_error, definition: Correct genuine pronoun agreement errors; accept singular they.}
+  AGR.DETERMINER: {category: agreement, subtype: determiner_noun, compliance: standard_english_error, definition: Agree determiners with noun number.}
+  AGR.EXISTENTIAL: {category: agreement, subtype: existential, compliance: standard_english_error, definition: Use standard agreement in existential there constructions.}
+  AGR.OTHER: {category: agreement, subtype: other, compliance: standard_english_error, definition: Other justified agreement issue; requires review.}
+  NP.ARTICLE: {category: noun_phrases, subtype: article, compliance: standard_english_error, definition: Supply or remove articles according to countability and reference., errant: DET}
+  NP.DETERMINER: {category: noun_phrases, subtype: determiner, compliance: standard_english_error, definition: Correct determiner choice or combinations., errant: DET}
+  NP.QUANTIFIER: {category: noun_phrases, subtype: quantifier, compliance: standard_english_error, definition: Select quantifiers compatible with the noun phrase.}
+  NP.COUNTABILITY: {category: noun_phrases, subtype: countability, compliance: standard_english_error, definition: Respect count and mass noun constructions.}
+  NP.POSSESSIVE: {category: noun_phrases, subtype: possessive, compliance: standard_english_error, definition: Construct genitives and possessives correctly., errant: NOUN:POSS}
+  NP.ORDER: {category: noun_phrases, subtype: order, compliance: standard_english_error, definition: Correct ungrammatical ordering within noun phrases.}
+  NP.OTHER: {category: noun_phrases, subtype: other, compliance: standard_english_error, definition: Other justified noun phrase issue; requires review.}
+  VP.TENSE: {category: verb_phrases, subtype: tense, compliance: standard_english_error, definition: Use tense consistent with intended temporal meaning., errant: VERB:TENSE}
+  VP.ASPECT: {category: verb_phrases, subtype: aspect, compliance: standard_english_error, definition: Construct progressive and perfect aspect correctly.}
+  VP.MOOD: {category: verb_phrases, subtype: mood, compliance: standard_english_error, definition: Correct mood where grammatically required; allow standard variation.}
+  VP.MODAL: {category: verb_phrases, subtype: modality, compliance: standard_english_error, definition: Use standard modal auxiliary constructions.}
+  VP.MODAL_PERFECT: {category: verb_phrases, subtype: modal_perfect, compliance: standard_english_error, definition: Use have rather than of in modal perfect constructions.}
+  VP.AUXILIARY: {category: verb_phrases, subtype: auxiliary, compliance: standard_english_error, definition: Supply and order auxiliaries correctly.}
+  VP.NEGATION: {category: verb_phrases, subtype: negation, compliance: standard_english_error, definition: Construct negation in standard written English.}
+  VP.PARTICIPLE: {category: verb_phrases, subtype: participle, compliance: standard_english_error, definition: Select participle forms required by the construction.}
+  VP.INFINITIVE: {category: verb_phrases, subtype: infinitive, compliance: standard_english_error, definition: Use required infinitival forms; split infinitives are permitted.}
+  VP.VOICE: {category: verb_phrases, subtype: voice_construction, compliance: standard_english_error, definition: Correct malformed passive constructions; passive voice itself is acceptable.}
+  VP.OTHER: {category: verb_phrases, subtype: other, compliance: standard_english_error, definition: Other justified verb phrase issue; requires review.}
+  SYN.ORDER: {category: clause_syntax, subtype: word_order, compliance: standard_english_error, definition: Correct ungrammatical constituent ordering., errant: WO}
+  SYN.MISSING: {category: clause_syntax, subtype: missing_constituent, compliance: standard_english_error, definition: Supply a required grammatical constituent only where recoverable.}
+  SYN.SUBORDINATION: {category: clause_syntax, subtype: subordination, compliance: standard_english_error, definition: Correct malformed subordinate clauses.}
+  SYN.COORDINATION: {category: clause_syntax, subtype: coordination, compliance: standard_english_error, definition: Coordinate compatible structures correctly.}
+  SYN.COMPLEMENT: {category: clause_syntax, subtype: complement, compliance: standard_english_error, definition: Use complement structures licensed by the governing word.}
+  SYN.RELATIVE: {category: clause_syntax, subtype: relative_clause, compliance: standard_english_error, definition: Construct relative clauses correctly; stranded prepositions are permitted.}
+  SYN.CONDITIONAL: {category: clause_syntax, subtype: conditional, compliance: standard_english_error, definition: Correct conditional constructions in their intended context.}
+  SYN.INVERSION: {category: clause_syntax, subtype: inversion, compliance: standard_english_error, definition: Apply inversion where required by the construction.}
+  SYN.OTHER: {category: clause_syntax, subtype: other, compliance: standard_english_error, definition: Other justified syntax issue; requires review.}
+  PRON.CASE: {category: pronouns_reference, subtype: case, compliance: standard_english_error, definition: Use pronoun case appropriate to the syntactic context., errant: PRON}
+  PRON.REFLEXIVE: {category: pronouns_reference, subtype: reflexive, compliance: standard_english_error, definition: Use reflexives with a licensed antecedent or emphasis.}
+  PRON.REFERENCE: {category: pronouns_reference, subtype: reference, compliance: standard_english_error, definition: Flag genuinely unresolved reference with review; do not invent antecedents.}
+  PRON.DEMONSTRATIVE: {category: pronouns_reference, subtype: demonstrative, compliance: standard_english_error, definition: Use demonstratives compatible with their referents.}
+  PRON.OTHER: {category: pronouns_reference, subtype: other, compliance: standard_english_error, definition: Other justified pronoun issue; requires review.}
+  MOD.DANGLING: {category: modification, subtype: dangling_modifier, compliance: standard_english_error, definition: Link an introductory modifier to the intended subject.}
+  MOD.MISPLACED: {category: modification, subtype: misplaced_modifier, compliance: standard_english_error, definition: Position modifiers to preserve intended scope.}
+  MOD.ADJ_ADV: {category: modification, subtype: adjective_adverb, compliance: standard_english_error, definition: Use adjective or adverb forms licensed by the construction., errant: ADV}
+  MOD.PARALLEL: {category: modification, subtype: parallelism, compliance: standard_english_error, definition: Maintain grammatical parallelism in linked structures.}
+  MOD.COMPARISON: {category: modification, subtype: comparison, compliance: standard_english_error, definition: Compare logically and grammatically compatible elements.}
+  MOD.OTHER: {category: modification, subtype: other, compliance: standard_english_error, definition: Other justified modification issue; requires review.}
+  LEX.WORD: {category: lexical_usage, subtype: word_choice, compliance: standard_english_error, definition: Correct an unsuitable word where intended meaning is recoverable.}
+  LEX.CONFUSABLE: {category: lexical_usage, subtype: confusable, compliance: standard_english_error, definition: Distinguish contextually confused words.}
+  LEX.COLLOCATION: {category: lexical_usage, subtype: collocation, compliance: standard_english_error, definition: Correct incompatible lexical combinations without imposing taste.}
+  LEX.IDIOM: {category: lexical_usage, subtype: idiom, compliance: standard_english_error, definition: Use an established idiomatic construction.}
+  LEX.PREPOSITION: {category: lexical_usage, subtype: preposition, compliance: standard_english_error, definition: Select the preposition licensed by the intended construction., errant: PREP}
+  LEX.REDUNDANCY: {category: lexical_usage, subtype: accidental_repetition, compliance: standard_english_error, definition: Remove unintended duplicate words; preserve deliberate emphasis.}
+  LEX.OTHER: {category: lexical_usage, subtype: other, compliance: standard_english_error, definition: Other justified lexical issue; requires review.}
+  DISC.COHESION: {category: discourse, subtype: cohesion, compliance: standard_english_error, definition: Flag broken grammatical links between sentences with contextual review.}
+  DISC.CONNECTIVE: {category: discourse, subtype: connective, compliance: standard_english_error, definition: Correct a connective incompatible with the intended relation; review uncertain intent.}
+  DISC.TENSE: {category: discourse, subtype: tense_sequence, compliance: standard_english_error, definition: Correct unintended tense sequence inconsistency; allow legitimate time shifts.}
+  DISC.OTHER: {category: discourse, subtype: other, compliance: standard_english_error, definition: Other justified discourse issue; requires review.}
+  REG.CONTRACTION: {category: register, subtype: contraction, compliance: formal_register, definition: Expand contractions under this local formal register policy., policy_setting: contractions}
+  REG.REDUCTION: {category: register, subtype: colloquial_reduction, compliance: formal_register, definition: Replace gonna and similar colloquial reductions with full forms.}
+  REG.SLANG: {category: register, subtype: slang, compliance: formal_register, definition: Replace contextually clear slang with a formal equivalent.}
+  REG.ABBREVIATION: {category: register, subtype: chat_abbreviation, compliance: formal_register, definition: Expand informal chat abbreviations while preserving technical abbreviations.}
+  REG.DIALECT: {category: register, subtype: dialect, compliance: formal_register, definition: Adapt grammatical dialect features to the selected standard without labelling the dialect intrinsically defective.}
+  REG.FRAGMENT: {category: register, subtype: fragment, compliance: formal_register, definition: Flag conversational fragments under this policy; require review if expansion needs inferred content., policy_setting: fragments}
+  REG.EMOJI: {category: register, subtype: expressive_symbol, compliance: formal_register, definition: Flag informal expressive symbols; require review if removal loses meaning.}
+  REG.OTHER: {category: register, subtype: other, compliance: formal_register, definition: Other justified register issue; requires review.}
+  STYLE.BRITISH: {category: editorial, subtype: regional_spelling, compliance: house_style, definition: Prefer British spelling for common words while retaining proper names.}
+  STYLE.SPELLING: {category: editorial, subtype: ise_ize, compliance: house_style, definition: Apply the selected ise or ize convention only where both are valid; retain words such as analyse that require s in British English., policy_setting: spelling}
+  STYLE.SERIAL_COMMA: {category: editorial, subtype: serial_comma, compliance: house_style, definition: Apply explicit user overrides; when optional preserve the presence or absence of a serial comma and do not flag either choice., policy_setting: serial_comma}
+  STYLE.CLARITY: {category: editorial, subtype: contextual_ambiguity, compliance: house_style, definition: Flag a specific contextual ambiguity for human review and propose rephrasing without imposing an Oxford comma., requires_review: true}
+  STYLE.TERMINAL: {category: editorial, subtype: terminal_punctuation, compliance: house_style, definition: Supply final punctuation for prose under this profile., policy_setting: terminal_punctuation, reference: 'https://www.ox.ac.uk/about/the-university/brand/style-guide/punctuation', authority: local_policy_with_reference}
+  STYLE.QUOTES: {category: editorial, subtype: quotation_style, compliance: house_style, definition: Apply selected quotation delimiter style without altering quoted content., reference: 'https://www.ox.ac.uk/about/the-university/brand/style-guide/punctuation', authority: local_policy_with_reference}
+  STYLE.NUMBER: {category: editorial, subtype: number_format, compliance: house_style, definition: Apply the selected number convention with measurement exceptions.}
+  STYLE.DATE: {category: editorial, subtype: date_format, compliance: house_style, definition: Use unambiguous day month year dates; review ambiguous numeric dates.}
+  STYLE.TITLE: {category: editorial, subtype: title_format, compliance: house_style, definition: Apply consistent title and heading capitalisation.}
+  STYLE.ABBREVIATION: {category: editorial, subtype: abbreviation_format, compliance: house_style, definition: Use consistent formal abbreviation conventions.}
+  STYLE.TYPOGRAPHY: {category: editorial, subtype: typography, compliance: house_style, definition: Correct inconsistent prose typography under the local policy.}
+  STYLE.OTHER: {category: editorial, subtype: other, compliance: house_style, definition: Other explicitly justified house style issue; requires review.}

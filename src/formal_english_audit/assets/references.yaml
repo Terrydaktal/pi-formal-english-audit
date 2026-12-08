@@ -1,0 +1,132 @@
+version: 1.1.0
+sources:
+  CGEL_2002:
+    title: The Cambridge Grammar of the English Language
+    authors: Rodney Huddleston and Geoffrey K. Pullum
+    edition: First edition, 2002
+    role: grammar
+    isbn: '9780521431460'
+    url: https://www.cambridge.org/core/books/cambridge-grammar-of-the-english-language/A78402ABF5176AD283494180BCA2046F
+    access: Public publisher excerpt and frontmatter available; full book requires licensed access.
+    preview_url: https://assets.cambridge.org/97805214/31460/excerpt/9780521431460_excerpt.pdf
+    frontmatter_url: https://assets.cambridge.org/97805214/31460/frontmatter/9780521431460_frontmatter.pdf
+    full_text_available: false
+  CGEU_2004:
+    title: The Cambridge Guide to English Usage
+    authors: Pam Peters
+    edition: First edition, 2004
+    role: usage
+    isbn: '9780521621816'
+    url: https://www.cambridge.org/core/books/cambridge-guide-to-english-usage/FFC3A6B3CC9511695479B76928791E1F
+    access: Publisher catalogue and public sample; full book requires licensed access.
+    preview_url: https://assets.cambridge.org/97805216/21816/excerpt/9780521621816_excerpt.pdf
+    full_text_available: false
+  OGS_2002:
+    title: The Oxford Guide to Style
+    authors: R. M. Ritter
+    edition: First edition, 2002
+    role: editorial
+    isbn: '9780198691754'
+    url: https://goetheindia.wordpress.com/wp-content/uploads/2010/01/new-harts-rules.pdf
+    bibliography_url: https://oxford.academia.edu/RobertRitter/Books
+    access: User-supplied full PDF; title and publication page identify The Oxford Guide to Style, 2002, despite the download filename.
+    full_text_available: false
+    related_volume: Predecessor to New Hart's Rules; a distinct title and edition.
+  NHR_2014:
+    title: "New Hart’s Rules: The Oxford Style Guide"
+    authors: Anne Waddingham (editor); Oxford University Press
+    edition: Second edition, 2014
+    role: editorial
+    isbn: '9780199570027'
+    ebook_isbn: '9780191649141'
+    url: https://global.oup.com/academic/product/new-harts-rules-9780199570027
+    access: Public distributor preview available; full book requires purchase or licensed library access.
+    preview_url: https://api.pageplace.de/preview/DT0400.9780191649134_A23591405/preview-9780191649134_A23591405.pdf
+    licensed_access_url: https://www.overdrive.com/media/4972049/new-harts-rules
+    full_text_available: false
+    related_volume: New Oxford Style Manual, third edition, 2016, ISBN 9780198767251
+  LOCAL_REGISTER:
+    title: Local formal British English register policy
+    edition: '2.0.0'
+    role: register
+    access: Included in policies/en-GB-formal.yaml.
+    full_text_available: true
+  USER_OVERRIDES:
+    title: Explicit user preferences
+    edition: '2.0.0'
+    role: editorial
+    access: Included in policies/en-GB-formal.yaml.
+    full_text_available: true
+  CAMBRIDGE_AGREEMENT:
+    title: "English Grammar Today: Subject–verb agreement"
+    edition: Online guidance, checked 2026-10-24
+    role: supporting_grammar
+    url: https://dictionary.cambridge.org/us/grammar/british-grammar/verb-agreement
+    access: Public guidance; distinct from CGEL.
+    full_text_available: false
+  CAMBRIDGE_MODALS:
+    title: "Cambridge Dictionary: Modal verbs – the basics"
+    edition: 23 November 2016, checked 2026-10-24
+    role: supporting_grammar
+    url: https://dictionaryblog.cambridge.org/2016/11/23/modal-verbs-the-basics/
+    access: Public publisher guidance; distinct from CGEL and CGEU.
+    full_text_available: false
+  OXFORD_UNIVERSITY_PUNCTUATION:
+    title: "University of Oxford Style Guide: Punctuation"
+    edition: Online guidance, checked 2026-10-24
+    role: supporting_editorial
+    url: https://www.ox.ac.uk/about/the-university/brand/style-guide/punctuation
+    access: Public university guidance; distinct from Oxford University Press and New Hart's Rules.
+    full_text_available: false
+  OUP_AUTHOR_STYLE:
+    title: "Oxford University Press: Style and references"
+    edition: Online guidance, checked 2026-10-24
+    role: supporting_editorial
+    url: https://academic.oup.com/pages/for-authors/books/the-book-publishing-process/writing-and-content-preparation/style-and-references
+    access: Public publisher guidance; not the full New Hart's Rules text.
+    full_text_available: false
+verified_guidance:
+  AGR.SUBJECT_VERB:
+    source: CAMBRIDGE_AGREEMENT
+    locator: Subject–verb agreement
+    guidance: Match subject person and number; British collective nouns can license singular or plural agreement.
+  VP.MODAL_PERFECT:
+    source: CAMBRIDGE_MODALS
+    locator: Modal verbs – the basics; past constructions
+    guidance: A modal perfect requires have and a past participle; of is not the auxiliary.
+  PUNCT.COMMA:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Comma; defining vs non-defining information
+    guidance: Distinguish supplementary information from restrictive information when placing commas.
+  PUNCT.SPLICE:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Defining vs non-defining information; comma splicing
+    guidance: Separate independent clauses with an appropriate boundary or coordination.
+  PUNCT.APOSTROPHE:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Apostrophe
+    guidance: Distinguish possession and contraction from ordinary plurals.
+  PUNCT.SEMICOLON:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Colon and semicolon
+    guidance: Semicolons can join related independent clauses or separate complex list items.
+  PUNCT.COLON:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Colon and semicolon
+    guidance: A colon introduces logically connected explanatory material.
+  NP.POSSESSIVE:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Apostrophe; possession
+    guidance: Place possessive apostrophes according to noun number and construction.
+  STYLE.TERMINAL:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Full stop, exclamation mark and question mark
+    guidance: Apply sentence-final punctuation to prose, respecting heading and ellipsis exceptions.
+  STYLE.QUOTES:
+    source: OXFORD_UNIVERSITY_PUNCTUATION
+    locator: Quotation marks
+    guidance: Use single outer quotation marks and double inner quotation marks.
+  STYLE.SPELLING:
+    source: OUP_AUTHOR_STYLE
+    locator: Style guides; Oxford English spellings
+    guidance: Select Oxford -ize spellings where the language permits alternatives.

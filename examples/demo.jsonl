@@ -1,0 +1,3 @@
+{"id":"demo-1","speaker":"user","timestamp":"2026-10-24T12:00:00Z","conversation_id":"demo","text":"The results shows that I should of checked."}
+{"id":"demo-2","speaker":"assistant","timestamp":"2026-10-24T12:00:01Z","conversation_id":"demo","text":"I can't attend."}
+{"id":"demo-3","speaker":"user","timestamp":"2026-10-24T12:00:02Z","conversation_id":"demo","text":"The results are correct."}
